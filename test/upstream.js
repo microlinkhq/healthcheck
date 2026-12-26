@@ -17,13 +17,16 @@ const serveUpstream = async (t, handler) => {
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   t.after(() => server.close())
-  t.mock.method(https, 'request', ({ pathname, search }, { method, headers }) =>
-    http.request({
-      port: server.address().port,
-      path: pathname + search,
-      method,
-      headers
-    })
+  t.mock.method(
+    https,
+    'request',
+    ({ hostname, pathname, search }, { method, headers }) =>
+      http.request({
+        port: server.address().port,
+        path: pathname + search,
+        method,
+        headers: { ...headers, host: hostname }
+      })
   )
   return requests
 }
@@ -37,6 +40,7 @@ test('reads the pods of the api service', async t => {
   const requests = await serveUpstream(t, (req, res) => res.end(services))
 
   assert.deepEqual(await healthcheck(), { status: 'healthy' })
+  assert.equal(requests[0].headers.host, 'k8s.microlink.io')
   assert.equal(requests[0].url, '/?json')
   assert.equal(requests[0].headers.accept, 'application/json')
 })
