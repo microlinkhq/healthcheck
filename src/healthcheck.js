@@ -1,6 +1,6 @@
 'use strict'
 
-const got = require('@kikobeats/got')
+const { default: got } = require('got')
 
 const ENDPOINT = 'https://k8s.microlink.io/?json'
 const SERVICE = 'microlink-api'
