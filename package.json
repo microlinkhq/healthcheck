@@ -24,8 +24,8 @@
     "status"
   ],
   "dependencies": {
-    "@kikobeats/got": "~11.8.9",
     "debug-logfmt": "~1.4.14",
+    "got": "~16.3.2",
     "null-prototype-object": "~1.2.7",
     "p-reflect": "~2.1.0",
     "p-timeout": "~4.1.0",
@@ -46,7 +46,7 @@
     "untracked": "latest"
   },
   "engines": {
-    "node": ">= 18"
+    "node": ">= 22.12"
   },
   "files": [
     "src"
